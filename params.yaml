@@ -42,4 +42,11 @@ model:
     psi_bins: 10
     later_train_split: 0.70
     promotion_threshold: 0.12
+api:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: models/model.joblib
+  title: "Bakery Bread Sales Prediction API"
+  version: "1.0"
+
 
