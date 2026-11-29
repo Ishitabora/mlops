@@ -1,0 +1,12 @@
+.git
+.gitignore
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+data/raw/*.csv
+data/processed/
+mlruns/
+mlartifacts/
+.DS_Store

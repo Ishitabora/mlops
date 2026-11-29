@@ -1,0 +1,1 @@
+"""Bakery prediction service package."""

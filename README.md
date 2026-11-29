@@ -39,3 +39,11 @@ Never open or re-save `data/raw/train.csv` in Excel: its hash would change.
 - `src/bakery/monitor.py` - Computes 10-bin PSI drift per numeric column (`shelf_hours` drifted most), evaluates subgroup MAE across outlets, retrains v2 on clean train + first 70% of `later.csv`, evaluates the >= 12% promotion threshold on the last 30% check set (promoted to `@champion`), and outputs `predictions/holdout_predictions.csv`.
 - `tests/test_model.py` - Self-contained unit tests for pipeline fitting/inference, unseen category handling, PSI calculation, promotion decision rule, and holdout prediction formatting without needing raw CSVs.
 
+## Part 3: Service Deployment, Containerization, and CI/CD
+
+- `app/main.py` - FastAPI prediction service with `GET /health` and `POST /predict`. Implements Pydantic validation rules (`shelf_hours <= 25`, `temp_c >= 2.5`), loads `models/model.joblib`, and outputs structured JSON logs to stdout for each inference request.
+- `Dockerfile` & `.dockerignore` - Container definition using `python:3.12-slim` targeting image `mp213-api:1.0`, exposing port `8000`.
+- `k8s/deployment.yaml` & `k8s/service.yaml` - Kubernetes manifests specifying Deployment `mp213-api` (3 replicas, port 8000, readiness and liveness probes on `/health`) and Service `mp213-svc` (port 80 forwarding to 8000).
+- `.github/workflows/ci.yml` - GitHub Actions CI workflow executing pytest on Python 3.12 on push and pull requests.
+- `tests/test_api.py` - Unit tests with FastAPI `TestClient` verifying health probe, valid predictions, and rejection of invalid payloads (`422`).
+
